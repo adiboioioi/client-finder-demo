@@ -8,7 +8,7 @@ const themes = {
 };
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 
-export function preview(lead) {
+export function preview(lead, { root = '/', suffix = '' } = {}) {
   const [ink, pale, headline, copy, cta, services] = themes[lead.industry] || themes['Professional Services'];
   const name = escape(lead.name);
   const initials = name.split(' ').filter(word => /^[A-Z]/i.test(word)).slice(0, 2).map(word => word[0]).join('').toUpperCase();
@@ -21,7 +21,7 @@ export function preview(lead) {
     '.mark{min-height:300px;display:grid;place-items:center;background:radial-gradient(ellipse at 20% 70%,var(--pale) 0 20%,transparent 21%),repeating-radial-gradient(ellipse at 80% 110%,transparent 0 25px,#ffffff35 26px 27px),var(--ink);color:var(--pale);font:clamp(65px,17vw,180px)/1 Georgia;border-radius:50% 50% 6px 6px;letter-spacing:-.08em}' +
     '.services{background:var(--pale);padding:34px 6%}.services ul{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;padding:0}.services li{padding:20px;background:#ffffff80;font-weight:650}.contact{padding:36px 6%}.contact h2{font-size:34px}' +
     '@media(max-width:570px){.hero{grid-template-columns:1fr;gap:28px}.mark{min-height:200px}.services ul{grid-template-columns:1fr}header{gap:14px}}</style></head><body>' +
-    '<div class="notice">Fictional website concept · <a href="/evidence/' + escape(lead.id) + '">Back to audit evidence</a></div><header><strong>' + name + '</strong><a href="#contact">Contact</a></header>' +
+    '<div class="notice">Fictional website concept · <a href="' + root + 'evidence/' + escape(lead.id) + suffix + '">Back to audit evidence</a></div><header><strong>' + name + '</strong><a href="#contact">Contact</a></header>' +
     '<main><section class="hero"><div><div class="label">' + escape(lead.location || lead.industry) + '</div><h1>' + headline + '</h1><p>' + copy +
     '</p><a class="button" href="#contact">' + cta + '</a></div><div class="mark" aria-hidden="true">' + initials + '</div></section>' +
     '<section class="services"><h2>Explore ' + name + '</h2><ul>' + services.map(item => '<li>' + item + '</li>').join('') +

@@ -258,6 +258,7 @@ details p { color: var(--muted); font-size: 14px; }
 .demo-dot { width: 12px; height: 12px; flex: none; border: 1px solid currentColor; border-radius: 50%; }
 .demo-filters { grid-template-columns: minmax(0, 1fr) minmax(12rem, .42fr) auto auto; margin-bottom: 14px; }
 .demo-back { margin-bottom: 20px; }
+.demo-content [hidden] { display: none; }
 
 @media (max-width: 570px) {
   .demo-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
