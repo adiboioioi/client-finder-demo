@@ -3,6 +3,7 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
+import { runInNewContext } from 'node:vm';
 import { buildStatic } from './build-static.mjs';
 import { opportunities } from './examples.mjs';
 
@@ -25,4 +26,38 @@ test('the static demo links its dashboard, evidence, and previews under a projec
   } finally {
     await rm(output, { recursive: true, force: true });
   }
+});
+
+test('hosted filters react to typing and dropdown changes without submitting the form', async () => {
+  const script = await readFile(new URL('./public/filter.js', import.meta.url), 'utf8');
+  const search = Object.assign(new EventTarget(), { value: '' });
+  const status = Object.assign(new EventTarget(), { value: '', options: [{ value: '' }, { value: 'missing' }] });
+  const form = Object.assign(new EventTarget(), { elements: { q: search, status } });
+  const leads = [
+    { dataset: { search: 'bakery|winchester', status: 'missing' } },
+    { dataset: { search: 'studio|southampton', status: 'needs-work' } }
+  ];
+  const count = {};
+  const empty = {};
+  const location = new URL('https://example.com/client-finder-demo/');
+  runInNewContext(script, {
+    document: {
+      querySelector: selector => ({ '.demo-filters': form, '#lead-count': count, '#lead-empty': empty })[selector],
+      querySelectorAll: () => leads
+    },
+    history: { replaceState: (_state, _title, url) => { location.href = url.href; } },
+    location, URL, URLSearchParams
+  });
+
+  search.value = 'Southampton';
+  search.dispatchEvent(new Event('input'));
+  assert.deepEqual(leads.map(lead => lead.hidden), [true, false]);
+  assert.match(count.textContent, /^1 business /);
+  assert.equal(location.searchParams.get('q'), 'Southampton');
+
+  status.value = 'missing';
+  status.dispatchEvent(new Event('change'));
+  assert.deepEqual(leads.map(lead => lead.hidden), [true, true]);
+  assert.equal(empty.hidden, false);
+  assert.equal(location.searchParams.get('status'), 'missing');
 });

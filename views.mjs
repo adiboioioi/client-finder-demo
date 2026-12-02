@@ -45,7 +45,9 @@ export function dashboard(params, { root = '/', suffix = '', browserFilters = fa
     value + '</div><div class="metric-note">' + note + '</div></article>').join('');
   const options = Object.entries(statuses).map(([key, label]) => '<option value="' + key + '"' +
     (key === status ? ' selected' : '') + '>' + label + '</option>').join('');
-  return layout('Overview', '<div class="page-head"><div><h1>Overview</h1><p>Studio by Adi portfolio demo</p></div></div>' +
+  return layout('Overview', '<div class="page-head"><div><h1>Overview</h1><p>Studio by Adi portfolio demo</p>' +
+    (browserFilters ? '<p>The full app runs scheduled searches through configured APIs and saves new leads to SQLite. This demo uses fictional leads and sample audits.</p>' : '') +
+    '</div></div>' +
     '<section class="hero"><div class="hero-inner"><span class="hero-kicker">' + place + ' SOUTHAMPTON &amp; HAMPSHIRE</span>' +
     '<h2>Find your next great client.</h2><p>Review sample website findings and see how they shape a redesign concept.</p>' +
     '<div class="hero-actions"><a class="btn hero-button" href="#opportunities">Explore opportunities</a></div></div>' +
@@ -54,7 +56,9 @@ export function dashboard(params, { root = '/', suffix = '', browserFilters = fa
     '<p id="lead-count" aria-live="polite">' + leads.length + ' ' + (leads.length === 1 ? 'business' : 'businesses') + ' · Highest score first</p></div></div>' +
     '<form class="filters demo-filters" method="get" action="' + root + '"><label class="search-field"><input name="q" type="search" value="' + escape(query) +
     '" placeholder="Search business, town, or industry" aria-label="Search business, town, or industry"></label><select name="status" aria-label="Website status">' +
-    '<option value="">All website statuses</option>' + options + '</select><button class="btn primary" type="submit">Filter</button><a class="btn secondary" href="' + root + '">Reset</a></form>' +
+    '<option value="">All website statuses</option>' + options + '</select>' +
+    (browserFilters ? '' : '<button class="btn primary" type="submit">Filter</button>') +
+    '<a class="btn secondary" href="' + root + '">Reset</a></form>' +
     '<div class="lead-grid">' + leads.map(lead => leadCard(lead, root, suffix)).join('') + '</div>' +
     '<p class="empty" id="lead-empty"' + (leads.length ? ' hidden' : '') + '>No leads match those filters.</p></section>',
     root, browserFilters ? '<script src="' + root + 'filter.js" defer></script>' : '');

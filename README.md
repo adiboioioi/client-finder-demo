@@ -4,6 +4,12 @@ Client Finder helps a web design studio review local website opportunities. This
 
 **[Try the live demo](https://adiboioioi.github.io/client-finder-demo/)**. Open it in your browser to filter leads, review audit evidence and try the website concepts.
 
+## How the full app works
+
+When daily discovery is enabled, the full app automatically searches Companies House for active businesses in the configured area and industry. It deduplicates results and saves new leads and discovery history to a local SQLite database. With a Brave Search API key configured, the full app can also suggest candidate websites for review.
+
+The public demo uses fictional leads and sample audit findings so anyone can try it without credentials. Its filters search the sample leads in the browser. Automated discovery, website suggestions and database storage belong to the full app, where provider API keys are configured privately.
+
 ## Run locally
 
 Requires Node.js 24 or newer. The demo has no package dependencies or API keys.
@@ -17,7 +23,7 @@ In Windows PowerShell, use `npm.cmd start` and `npm.cmd test`. Open [Client Find
 
 ## Take the tour
 
-1. Search by business, town, or industry. Filter by website status to see which leads need work.
+1. Search by business, town, or industry, or choose a website status. The hosted demo updates results as you type or change the dropdown.
 2. Open **View evidence** on Oak & Stone Garden Co. Each sample finding shows its contribution to the opportunity score.
 3. Choose **Open website concept** to view the industry template filled in with the fictional business name and town.
 
