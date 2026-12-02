@@ -25,10 +25,20 @@ const selectedStatus = params.get('status');
 if (Array.from(status.options).some(option => option.value === selectedStatus)) status.value = selectedStatus;
 showMatches();
 
+function updateFilters() {
+  showMatches();
+  const url = new URL(location.href);
+  const query = search.value.trim().slice(0, 100);
+  if (query) url.searchParams.set('q', query);
+  else url.searchParams.delete('q');
+  if (status.value) url.searchParams.set('status', status.value);
+  else url.searchParams.delete('status');
+  history.replaceState(null, '', url);
+}
+
+search.addEventListener('input', updateFilters);
+status.addEventListener('change', updateFilters);
 form.addEventListener('submit', event => {
   event.preventDefault();
-  const url = new URL(location.href);
-  url.search = new URLSearchParams(new FormData(form));
-  history.replaceState(null, '', url);
-  showMatches();
+  updateFilters();
 });
