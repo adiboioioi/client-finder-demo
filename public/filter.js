@@ -8,15 +8,19 @@ const empty = document.querySelector('#lead-empty');
 function showMatches() {
   const query = search.value.trim().slice(0, 100).toLowerCase();
   let matches = 0;
+  let changed = false;
   for (const lead of leads) {
     const statusMatches = !status.value || lead.dataset.status === status.value;
     const searchMatches = lead.dataset.search.split('|').some(value => value.includes(query));
-    lead.hidden = !(statusMatches && searchMatches);
+    const hidden = !(statusMatches && searchMatches);
+    if (lead.hidden !== hidden) changed = true;
+    lead.hidden = hidden;
     if (!lead.hidden) matches += 1;
   }
   const text = matches === 1 ? 'business' : 'businesses';
   count.textContent = matches + ' ' + text + ' · Highest score first';
   empty.hidden = matches > 0;
+  return changed;
 }
 
 const params = new URLSearchParams(location.search);
@@ -26,7 +30,7 @@ if (Array.from(status.options).some(option => option.value === selectedStatus)) 
 showMatches();
 
 function updateFilters() {
-  showMatches();
+  if (showMatches()) globalThis.clientFinderMotion?.feedback(empty.hidden ? document.querySelector('.lead-grid') : empty);
   const url = new URL(location.href);
   const query = search.value.trim().slice(0, 100);
   if (query) url.searchParams.set('q', query);

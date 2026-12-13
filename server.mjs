@@ -6,13 +6,16 @@ import { dashboard, evidencePage } from './views.mjs';
 import { preview } from './preview.mjs';
 
 const stylesheet = readFileSync(new URL('./public/style.css', import.meta.url));
+const scripts = new Map(['gsap.min.js', 'motion.js'].map(name => [
+  '/' + name, readFileSync(new URL('./public/' + name, import.meta.url))
+]));
 
 export function createDemoServer() {
   return createServer((req, res) => {
     const reply = (status, content, type = 'text/html; charset=utf-8') => {
       res.writeHead(status, {
         'Content-Type': type,
-        'Content-Security-Policy': "default-src 'none'; style-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
+        'Content-Security-Policy': "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'",
         'X-Content-Type-Options': 'nosniff'
       });
       res.end(content);
@@ -24,6 +27,7 @@ export function createDemoServer() {
     const url = new URL(req.url, 'http://localhost');
     if (url.pathname === '/') return reply(200, dashboard(url.searchParams));
     if (url.pathname === '/style.css') return reply(200, stylesheet, 'text/css; charset=utf-8');
+    if (scripts.has(url.pathname)) return reply(200, scripts.get(url.pathname), 'text/javascript; charset=utf-8');
     const route = /^\/(evidence|preview)\/([a-z-]+)$/.exec(url.pathname);
     const lead = route && opportunities.find(item => item.id === route[2]);
     if (lead) return reply(200, route[1] === 'evidence' ? evidencePage(lead) : preview(lead));
