@@ -1,12 +1,11 @@
 (() => {
-  const reduced = globalThis.matchMedia?.('(prefers-reduced-motion: reduce)');
   const easeSilk = 'cubic-bezier(0.16, 1, 0.3, 1)';
   const easeSpring = 'cubic-bezier(0.32, 0.72, 0, 1)';
   const active = new WeakMap();
   let scrollFrame = 0;
 
   function run(el, keyframes, options) {
-    if (!el || reduced?.matches || typeof el.animate !== 'function') return null;
+    if (!el || typeof el.animate !== 'function') return null;
     active.get(el)?.cancel();
     const anim = el.animate(keyframes, { easing: easeSilk, ...options });
     active.set(el, anim);
@@ -28,7 +27,7 @@
     cancelScroll();
     const startY = globalThis.scrollY;
     const distance = targetY - startY;
-    if (Math.abs(distance) < 2 || reduced?.matches) {
+    if (Math.abs(distance) < 2) {
       globalThis.scrollTo(0, targetY);
       return;
     }
@@ -82,7 +81,7 @@
       }
 
       // Cross-page internal link: silky exit glide before navigating
-      if (targetUrl.origin === location.origin && !reduced?.matches && !document.startViewTransition) {
+      if (targetUrl.origin === location.origin && !document.startViewTransition) {
         const main = document.querySelector('main');
         if (!main || typeof main.animate !== 'function') return;
         event.preventDefault();
@@ -117,7 +116,7 @@
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - globalThis.innerHeight);
       const ratio = Math.max(0, Math.min(1, y / maxScroll));
       progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
-      if (ledger && !reduced?.matches) {
+      if (ledger) {
         const shift = Math.min(28, y * 0.06);
         ledger.style.transform = 'translate3d(0, ' + shift.toFixed(1) + 'px, 0)';
       }
@@ -129,7 +128,6 @@
 
   /* Silky count-up for hero/summary numbers */
   function animateCounters() {
-    if (reduced?.matches) return;
     document.querySelectorAll('.metric-value').forEach((el, index) => {
       const raw = el.textContent.trim();
       const target = Number(raw);
@@ -152,7 +150,6 @@
   }
 
   function animateBars() {
-    if (reduced?.matches) return;
     document.querySelectorAll('.ledger-track > span').forEach((bar, i) => {
       run(
         bar,
@@ -164,7 +161,7 @@
 
   /* Scroll-triggered reveals for cards and evidence items */
   function bindScrollReveals() {
-    if (reduced?.matches || typeof IntersectionObserver !== 'function') return;
+    if (typeof IntersectionObserver !== 'function') return;
     const targets = document.querySelectorAll('.lead-card, .findings > div');
     if (!targets.length) return;
 
@@ -193,7 +190,7 @@
   globalThis.clientFinderMotion = {
     smoothScrollTo,
     enter(targets) {
-      if (!targets || reduced?.matches) return;
+      if (!targets) return;
       const list = targets.length !== undefined ? Array.from(targets) : [targets];
       list.slice(0, 6).forEach((el, index) => {
         run(
@@ -209,7 +206,7 @@
       animateCounters();
     },
     feedback(target) {
-      if (!target || reduced?.matches) return;
+      if (!target) return;
       run(
         target,
         [
@@ -220,7 +217,7 @@
       );
     },
     settleCards(grid) {
-      if (!grid || reduced?.matches) return;
+      if (!grid) return;
       const visible = Array.from(grid.querySelectorAll('.lead-card:not([hidden])')).slice(0, 6);
       visible.forEach((card, index) => {
         run(
@@ -236,7 +233,6 @@
   };
 
   function bindCardSpotlight() {
-    if (reduced?.matches) return;
     document.querySelectorAll('.lead-card').forEach(card => {
       card.addEventListener('pointermove', event => {
         const rect = card.getBoundingClientRect();
