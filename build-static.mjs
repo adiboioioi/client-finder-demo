@@ -12,7 +12,8 @@ export async function buildStatic(output) {
     writeFile(join(output, '.nojekyll'), ''),
     copyFile(new URL('./public/style.css', import.meta.url), join(output, 'style.css')),
     copyFile(new URL('./public/filter.js', import.meta.url), join(output, 'filter.js')),
-    copyFile(new URL('./public/motion.js', import.meta.url), join(output, 'motion.js'))
+    copyFile(new URL('./public/motion.js', import.meta.url), join(output, 'motion.js')),
+    copyFile(new URL('./docs/dashboard.png', import.meta.url), join(output, 'og-image.png'))
   ]);
 
   const options = { root: '../../', suffix: '/' };

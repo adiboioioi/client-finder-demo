@@ -9,7 +9,13 @@ const magnifier = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" st
 
 function layout(title, content, root, script = '') {
   return '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
-    '<meta name="theme-color" content="#f6f5f2">' +
+    '<meta name="theme-color" content="#f4f5f2">' +
+    '<meta name="description" content="Explore fictional Hampshire businesses, evidence-based opportunity scores, and tailored website redesign concepts. No API keys required.">' +
+    '<meta property="og:title" content="' + escape(title) + ' · Client Finder Demo">' +
+    '<meta property="og:description" content="Lead discovery, evidence-based website audits, and concept previews for independent web design studios.">' +
+    '<meta property="og:type" content="website">' +
+    '<meta property="og:image" content="' + root + 'og-image.png">' +
+    '<meta name="twitter:card" content="summary_large_image">' +
     '<title>' + escape(title) + ' · Client Finder Demo</title><link rel="stylesheet" href="' + root + 'style.css">' + script + '</head><body>' +
     '<header class="topbar demo-topbar"><a class="brand" href="' + root + '"><span class="brand-icon">' + logo + '</span><span>Client<span class="brand-accent">Finder</span></span></a>' +
     '<div class="top-meta"><a class="top-link" href="' + root + '#opportunities">Opportunities</a><span class="private"><i></i> Fictional data</span></div></header>' +

@@ -30,7 +30,11 @@ if (Array.from(status.options).some(option => option.value === selectedStatus)) 
 showMatches();
 
 function updateFilters() {
-  if (showMatches()) globalThis.clientFinderMotion?.feedback(empty.hidden ? document.querySelector('.lead-grid') : empty);
+  if (showMatches()) {
+    const grid = document.querySelector('.lead-grid');
+    if (empty.hidden && globalThis.clientFinderMotion?.settleCards) globalThis.clientFinderMotion.settleCards(grid);
+    else globalThis.clientFinderMotion?.feedback(empty.hidden ? grid : empty);
+  }
   const url = new URL(location.href);
   const query = search.value.trim().slice(0, 100);
   if (query) url.searchParams.set('q', query);
