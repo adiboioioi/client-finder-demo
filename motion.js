@@ -230,8 +230,20 @@
     }
   };
 
+  function bindCardSpotlight() {
+    if (reduced?.matches) return;
+    document.querySelectorAll('.lead-card').forEach(card => {
+      card.addEventListener('pointermove', event => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mx', (event.clientX - rect.left).toFixed(0) + 'px');
+        card.style.setProperty('--my', (event.clientY - rect.top).toFixed(0) + 'px');
+      }, { passive: true });
+    });
+  }
+
   bindScrollChrome();
   bindSmoothAnchors();
+  bindCardSpotlight();
   const demo = document.querySelector('[data-demo-entrance]');
   if (demo) {
     globalThis.clientFinderMotion.enter(demo.closest('main')?.children);
