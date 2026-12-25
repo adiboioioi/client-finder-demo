@@ -1,10 +1,10 @@
 const themes = {
-  'Home Services': ['#18362b', '#e4eece', 'Crafted with care.', 'A dependable team for the work your home needs.', 'Discuss your project', ['Planning', 'Project work', 'Ongoing care']],
-  'Food & Drink': ['#603022', '#f3d9b8', 'Good food. Good company.', 'A local spot to slow down and share something good.', 'Plan a visit', ['Our menu', 'Visit us', 'Get in touch']],
-  'Health & Wellness': ['#3e2a55', '#e9dcf8', 'Find your rhythm.', 'Make time for movement and feel more at home in your routine.', 'Ask about a session', ['Getting started', 'Our approach', 'Sessions']],
-  'Retail': ['#63304e', '#f5d9e9', 'Find something special.', 'Discover a thoughtfully assembled local collection.', 'Ask about the collection', ['Collections', 'In store', 'Get in touch']],
-  'Beauty & Personal Care': ['#51403a', '#fbdecf', 'Make time for you.', 'A welcoming space for your next appointment.', 'Ask about availability', ['Treatments', 'Appointments', 'Visit us']],
-  'Professional Services': ['#1d3e64', '#d6eaff', 'Clear advice. Local expertise.', 'Start a conversation about what matters to your business.', 'Arrange a conversation', ['Our approach', 'How we help', 'Get in touch']]
+  'Home Services': ['#18362b', '#e8efe4', 'Crafted with care', 'A dependable team for the work your home needs.', 'Discuss your project', ['Planning', 'Project work', 'Ongoing care']],
+  'Food & Drink': ['#562b1f', '#f4e3ce', 'Good food, good company', 'A local spot to slow down and share something freshly made.', 'Plan a visit', ['Our menu', 'Visit us', 'Get in touch']],
+  'Health & Wellness': ['#352847', '#ece6f5', 'Find your rhythm', 'Make time for movement and feel more at home in your routine.', 'Ask about a session', ['Getting started', 'Our approach', 'Sessions']],
+  'Retail': ['#572a43', '#f5e4ee', 'Find something special', 'Discover a thoughtfully assembled local collection.', 'Ask about the collection', ['Collections', 'In store', 'Get in touch']],
+  'Beauty & Personal Care': ['#473832', '#f7e6dc', 'Make time for you', 'A calm, welcoming space for your next appointment.', 'Ask about availability', ['Treatments', 'Appointments', 'Visit us']],
+  'Professional Services': ['#1a3556', '#e2ebf5', 'Clear advice, local expertise', 'Start a conversation about what matters to your business.', 'Arrange a conversation', ['Our approach', 'How we help', 'Get in touch']]
 };
 const escape = value => String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 
@@ -12,19 +12,46 @@ export function preview(lead, { root = '/', suffix = '' } = {}) {
   const [ink, pale, headline, copy, cta, services] = themes[lead.industry] || themes['Professional Services'];
   const name = escape(lead.name);
   const initials = name.split(' ').filter(word => /^[A-Z]/i.test(word)).slice(0, 2).map(word => word[0]).join('').toUpperCase();
+  const serviceItems = services.map((item, idx) =>
+    '<li><span class="idx">0' + (idx + 1) + '</span><strong>' + item + '</strong></li>'
+  ).join('');
+
   return '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
     '<title>' + name + ' · Fictional website concept</title><style>' +
-    ':root{--ink:' + ink + ';--pale:' + pale + '}*{box-sizing:border-box}body{margin:0;background:#f9f8f4;color:var(--ink);font:16px/1.5 system-ui,sans-serif}' +
-    '.notice{text-align:center;padding:9px;background:var(--ink);color:white;font-size:13px}header{display:flex;justify-content:space-between;align-items:center;padding:24px 6%;font-weight:750}a{color:inherit}' +
-    '.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:5%;padding:38px 6% 60px;align-items:center}.label{font-size:13px;text-transform:uppercase;letter-spacing:.14em;font-weight:700}' +
-    'h1,h2{font-family:Georgia,serif;line-height:1.05}h1{font-size:clamp(42px,8vw,100px);font-weight:400;letter-spacing:-.055em;margin:14px 0}p{max-width:38ch}.button{display:inline-block;text-decoration:none;background:var(--ink);color:#fff;padding:12px 18px;margin-top:8px}' +
-    '.mark{min-height:300px;display:grid;place-items:center;background:radial-gradient(ellipse at 20% 70%,var(--pale) 0 20%,transparent 21%),repeating-radial-gradient(ellipse at 80% 110%,transparent 0 25px,#ffffff35 26px 27px),var(--ink);color:var(--pale);font:clamp(65px,17vw,180px)/1 Georgia;border-radius:50% 50% 6px 6px;letter-spacing:-.08em}' +
-    '.services{background:var(--pale);padding:34px 6%}.services ul{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;list-style:none;padding:0}.services li{padding:20px;background:#ffffff80;font-weight:650}.contact{padding:36px 6%}.contact h2{font-size:34px}' +
-    '@media(max-width:570px){.hero{grid-template-columns:1fr;gap:28px}.mark{min-height:200px}.services ul{grid-template-columns:1fr}header{gap:14px}}</style></head><body>' +
-    '<div class="notice">Fictional website concept · <a href="' + root + 'evidence/' + escape(lead.id) + suffix + '">Back to audit evidence</a></div><header><strong>' + name + '</strong><a href="#contact">Contact</a></header>' +
-    '<main><section class="hero"><div><div class="label">' + escape(lead.location || lead.industry) + '</div><h1>' + headline + '</h1><p>' + copy +
-    '</p><a class="button" href="#contact">' + cta + '</a></div><div class="mark" aria-hidden="true">' + initials + '</div></section>' +
-    '<section class="services"><h2>Explore ' + name + '</h2><ul>' + services.map(item => '<li>' + item + '</li>').join('') +
-    '</ul></section><section class="contact" id="contact"><h2>' + cta +
-    '</h2><p>Contact details and the enquiry form will be added with the business’s approval.</p></section></main></body></html>';
+    ':root{--ink:' + ink + ';--pale:' + pale + ';--ease:cubic-bezier(0.22,1,0.36,1)}' +
+    '*{box-sizing:border-box}' +
+    'body{margin:0;background:#faf9f7;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}' +
+    '.notice{position:sticky;top:0;z-index:10;display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 16px;background:rgba(24,24,24,0.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;font-size:13px}' +
+    '.notice a{color:#fff;text-decoration:underline;text-underline-offset:3px}' +
+    'header{max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:24px 32px}' +
+    'header strong{font-size:16px;font-weight:600;letter-spacing:-0.015em}' +
+    'header a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500}' +
+    '.hero{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.15fr 0.85fr;gap:48px;padding:48px 32px 72px;align-items:center}' +
+    '.label{display:inline-flex;align-items:center;padding:4px 10px;border-radius:6px;background:var(--pale);color:var(--ink);font-size:12px;font-weight:500}' +
+    'h1{margin:16px 0;font-size:clamp(38px,6vw,68px);font-weight:500;line-height:1.04;letter-spacing:-0.03em;text-wrap:balance}' +
+    'p{margin:0;max-width:42ch;color:rgba(0,0,0,0.68);font-size:17px;line-height:1.5}' +
+    '.button{display:inline-flex;align-items:center;margin-top:24px;padding:12px 20px;border-radius:10px;text-decoration:none;background:var(--ink);color:#fff;font-size:14px;font-weight:500;transition:transform 100ms var(--ease),opacity 140ms var(--ease)}' +
+    '.button:hover{opacity:0.9}.button:active{transform:scale(0.97)}' +
+    '.monogram{aspect-ratio:4/3;display:flex;flex-direction:column;justify-content:space-between;padding:28px;border-radius:18px;background:var(--ink);color:var(--pale)}' +
+    '.monogram .meta{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;opacity:0.72}' +
+    '.monogram .glyph{font-size:clamp(56px,10vw,120px);font-weight:500;line-height:0.95;letter-spacing:-0.05em}' +
+    '.services{background:var(--pale);padding:64px 32px}' +
+    '.services-inner,.contact{max-width:1160px;margin:0 auto}' +
+    'h2{margin:0 0 24px;font-size:clamp(24px,3vw,32px);font-weight:500;line-height:1.15;letter-spacing:-0.02em}' +
+    '.services ul{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;list-style:none;margin:0;padding:0}' +
+    '.services li{display:flex;flex-direction:column;gap:24px;padding:24px;border-radius:14px;background:rgba(255,255,255,0.82);border:1px solid rgba(0,0,0,0.06)}' +
+    '.services .idx{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:rgba(0,0,0,0.48)}' +
+    '.services strong{font-size:16px;font-weight:500}' +
+    '.contact{padding:72px 32px}' +
+    '@media(max-width:720px){.hero{grid-template-columns:1fr;gap:32px;padding:32px 20px 56px}.services,.contact,header{padding-inline:20px}.services ul{grid-template-columns:1fr}}' +
+    '@media(prefers-reduced-motion:reduce){.button{transition:none}.button:active{transform:none}}' +
+    '</style></head><body>' +
+    '<div class="notice">Fictional website concept · <a href="' + root + 'evidence/' + escape(lead.id) + suffix + '">Back to audit evidence</a></div>' +
+    '<header><strong>' + name + '</strong><a href="#contact">Contact</a></header>' +
+    '<main><section class="hero"><div><span class="label">' + escape(lead.location || lead.industry) + '</span><h1>' + headline + '</h1><p>' + copy +
+    '</p><a class="button" href="#contact">' + cta + '</a></div>' +
+    '<div class="monogram" aria-hidden="true"><span class="meta">' + escape(lead.industry) + '</span><span class="glyph">' + initials + '</span></div></section>' +
+    '<section class="services"><div class="services-inner"><h2>Explore ' + name + '</h2><ul>' + serviceItems +
+    '</ul></div></section><section class="contact" id="contact"><h2>' + cta +
+    '</h2><p>Contact details and the enquiry form are added only with the business owner’s approval.</p></section></main></body></html>';
 }

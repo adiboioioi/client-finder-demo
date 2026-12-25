@@ -60,4 +60,18 @@ test('hosted filters react to typing and dropdown changes without submitting the
   assert.deepEqual(leads.map(lead => lead.hidden), [true, true]);
   assert.equal(empty.hidden, false);
   assert.equal(location.searchParams.get('status'), 'missing');
+
+  search.value = '';
+  search.dispatchEvent(new Event('input'));
+  assert.deepEqual(leads.map(lead => lead.hidden), [false, true]);
+  assert.match(count.textContent, /^1 business /);
+  assert.equal(empty.hidden, true);
+  assert.equal(location.searchParams.has('q'), false);
+  assert.equal(location.searchParams.get('status'), 'missing');
+
+  status.value = '';
+  status.dispatchEvent(new Event('change'));
+  assert.deepEqual(leads.map(lead => lead.hidden), [false, false]);
+  assert.match(count.textContent, /^2 businesses /);
+  assert.equal(location.search, '');
 });
