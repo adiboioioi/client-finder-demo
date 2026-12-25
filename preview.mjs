@@ -56,7 +56,6 @@ export function preview(lead, { root = '/', suffix = '' } = {}) {
     '.services strong{font-size:16px;font-weight:500}' +
     '.contact{padding:72px 32px}' +
     '@media(max-width:720px){.hero{grid-template-columns:1fr;gap:32px;padding:32px 20px 56px}.services,.contact,header{padding-inline:20px}.services ul{grid-template-columns:1fr}}' +
-    '@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}.button,.services li{transition:none}.button:hover,.button:active,.services li:hover{transform:none}}' +
     '</style></head><body>' +
     '<div class="notice">Fictional website concept · <a href="' + root + 'evidence/' + escape(lead.id) + suffix + '">Back to audit evidence</a></div>' +
     '<header><strong>' + name + '</strong><a href="#contact">Contact</a></header>' +
