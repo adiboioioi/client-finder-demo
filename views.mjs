@@ -8,6 +8,7 @@ const place = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const magnifier = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>';
 
 function layout(title, content, root, script = '') {
+  const defaultScripts = '<script src="' + root + 'motion.js" defer></script>';
   return '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
     '<meta name="theme-color" content="#f4f5f2">' +
     '<meta name="description" content="Explore fictional Hampshire businesses, evidence-based opportunity scores, and tailored website redesign concepts. No API keys required.">' +
@@ -16,7 +17,7 @@ function layout(title, content, root, script = '') {
     '<meta property="og:type" content="website">' +
     '<meta property="og:image" content="' + root + 'og-image.png">' +
     '<meta name="twitter:card" content="summary_large_image">' +
-    '<title>' + escape(title) + ' · Client Finder Demo</title><link rel="stylesheet" href="' + root + 'style.css">' + script + '</head><body>' +
+    '<title>' + escape(title) + ' · Client Finder Demo</title><link rel="stylesheet" href="' + root + 'style.css">' + defaultScripts + script + '</head><body>' +
     '<header class="topbar demo-topbar"><a class="brand" href="' + root + '"><span class="brand-icon">' + logo + '</span><span>Client<span class="brand-accent">Finder</span></span></a>' +
     '<div class="top-meta"><a class="top-link" href="' + root + '#opportunities">Opportunities</a><span class="private"><i></i> Fictional data</span></div></header>' +
     '<main class="content demo-content">' + content +
@@ -65,8 +66,7 @@ export function dashboard(params, { root = '/', suffix = '', browserFilters = fa
   }).join('');
   const options = Object.entries(statuses).map(([key, label]) => '<option value="' + key + '"' +
     (key === status ? ' selected' : '') + '>' + label + '</option>').join('');
-  const scripts = ['motion.js', ...(browserFilters ? ['filter.js'] : [])]
-    .map(name => '<script src="' + root + name + '" defer></script>').join('');
+  const scripts = browserFilters ? '<script src="' + root + 'filter.js" defer></script>' : '';
   return layout('Overview', '<div class="page-head"><div><h1>Overview</h1><p>Studio by Adi portfolio demo</p></div></div>' +
     '<section class="hero" data-demo-entrance><div class="hero-inner"><span class="hero-kicker">' + place + ' Southampton &amp; Hampshire</span>' +
     '<h2>Review local website opportunities</h2><p>Explore fictional Hampshire businesses, read the evidence behind each score, and open a tailored redesign concept.</p>' +

@@ -379,6 +379,25 @@ strong { font-weight: 600; }
   background: var(--hairline);
   border-radius: 4px;
 }
+/* Eased hero entrance keyframes so homepage animates even on first paint */
+@keyframes cf-hero-rise {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes cf-bar-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.hero-inner > * {
+  animation: cf-hero-rise 680ms var(--ease-out) both;
+}
+.hero-inner > :nth-child(2) { animation-delay: 80ms; }
+.hero-inner > :nth-child(3) { animation-delay: 160ms; }
+.hero-inner > :nth-child(4) { animation-delay: 240ms; }
+.hero-inner > :nth-child(5) { animation-delay: 320ms; }
+.hero-ledger {
+  animation: cf-hero-rise 760ms var(--ease-out) 160ms both;
+}
 .ledger-track > span {
   display: block;
   width: var(--share);
@@ -386,6 +405,11 @@ strong { font-weight: 600; }
   background: var(--accent);
   border-radius: 4px;
   transform-origin: left center;
+  animation: cf-bar-grow 860ms var(--ease-out) 260ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-inner > *, .hero-ledger, .ledger-track > span { animation: none; }
+  .lead-card::before { display: none; }
 }
 
 /* Metrics strip */
@@ -481,7 +505,9 @@ strong { font-weight: 600; }
   gap: 12px;
   isolation: isolate;
 }
+/* Subtle optical card spotlight on hover (Apple / Linear feel) */
 .lead-card {
+  position: relative;
   display: grid;
   grid-template-rows: auto auto minmax(44px, 1fr) auto;
   min-width: 0;
@@ -490,15 +516,32 @@ strong { font-weight: 600; }
   border: 1px solid var(--hairline);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-sm);
+  overflow: hidden;
   transition:
     border-color 260ms var(--ease-out),
     box-shadow 380ms var(--ease-spring),
     transform 380ms var(--ease-spring);
 }
+.lead-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(10, 107, 92, 0.08),
+    rgba(10, 107, 92, 0.025) 42%,
+    transparent 72%
+  );
+  transition: opacity 320ms var(--ease-out);
+}
+.lead-card:hover::before { opacity: 1; }
+.lead-card > * { position: relative; z-index: 1; }
 .lead-card:hover {
   border-color: var(--hairline-strong);
   box-shadow: var(--shadow-md);
-  transform: translateY(-3px);
+  transform: translateY(-4px);
 }
 .lead-card:focus-within {
   border-color: var(--accent);
