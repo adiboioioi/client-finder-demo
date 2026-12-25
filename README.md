@@ -17,13 +17,17 @@
 
 ## Lead dashboard
 
-[![Client Finder dashboard showing lead filters, opportunity scores and audit summaries](docs/dashboard.png)](https://adiboioioi.github.io/client-finder-demo/)
+[![Client Finder dashboard showing a website status breakdown, opportunity scores and audit summaries](docs/dashboard.png)](https://adiboioioi.github.io/client-finder-demo/)
 
 ## Take the tour
 
 1. **Filter leads.** Type a business name, town or industry, or choose a website status. Results update as you type or change the dropdown.
 2. **Review the evidence.** Open **View evidence** on Oak & Stone Garden Co. to see how individual sample findings add up to its opportunity score.
 3. **Open a website concept.** See how a reusable industry template adapts to the fictional business and its location.
+
+### Audit evidence
+
+[![Audit findings for the fictional Oak & Stone Garden Co., with points for each finding](docs/audit-evidence.png)](https://adiboioioi.github.io/client-finder-demo/evidence/oak-stone/)
 
 ### Website concept
 
@@ -37,13 +41,13 @@ The public demo includes six fictional leads and sample audit findings. Filters 
 
 ## How the demo is built
 
-The local demo uses a small Node.js HTTP server and shared HTML templates. Opportunity scores sum the sample finding points and are capped at 100. The test suite covers scoring, filtering, previews and HTTP routes.
+The local demo uses a small Node.js HTTP server and shared HTML templates. Opportunity scores sum the sample finding points and are capped at 100. GSAP animates the dashboard entrance and hosted filter feedback, with motion disabled when the browser requests reduced motion. The test suite covers scoring, filtering, previews and HTTP routes.
 
 The static build reuses the same templates and writes the browser-based demo to `dist/`. GitHub Pages serves it from the `gh-pages` branch.
 
 ## Run locally
 
-Requires Node.js 24 or newer. The demo has no package dependencies.
+Requires Node.js 24 or newer. The demo bundles the GSAP browser runtime and runs without an npm install step.
 
 ```sh
 npm start
