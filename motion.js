@@ -110,12 +110,17 @@
       bar.appendChild(progress);
     }
 
+    const ledger = document.querySelector('.hero-ledger');
     const sync = () => {
       const y = globalThis.scrollY;
       bar.dataset.scrolled = y > 8 ? 'true' : 'false';
       const maxScroll = Math.max(1, document.documentElement.scrollHeight - globalThis.innerHeight);
       const ratio = Math.max(0, Math.min(1, y / maxScroll));
       progress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      if (ledger && !reduced?.matches) {
+        const shift = Math.min(28, y * 0.06);
+        ledger.style.transform = 'translate3d(0, ' + shift.toFixed(1) + 'px, 0)';
+      }
     };
     sync();
     globalThis.addEventListener('scroll', sync, { passive: true });
