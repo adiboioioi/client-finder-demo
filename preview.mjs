@@ -20,8 +20,15 @@ export function preview(lead, { root = '/', suffix = '' } = {}) {
     '<meta name="description" content="Fictional website redesign concept for ' + name + '.">' +
     '<title>' + name + ' · Fictional website concept</title><style>' +
     '@view-transition{navigation:auto}' +
-    ':root{--ink:' + ink + ';--pale:' + pale + ';--ease-out:cubic-bezier(0.22,1,0.36,1);--ease-spring:cubic-bezier(0.32,0.72,0,1)}' +
-    '*{box-sizing:border-box}html{overflow-x:clip}body{margin:0;min-height:100svh;overflow-x:clip;background:#f9f9f7;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}' +
+    '::view-transition-old(root){animation:cf-out 240ms cubic-bezier(0.4,0,1,1) both}' +
+    '::view-transition-new(root){animation:cf-in 420ms cubic-bezier(0.16,1,0.3,1) both}' +
+    '@keyframes cf-out{from{opacity:1;transform:translateY(0)}to{opacity:0;transform:translateY(-8px)}}' +
+    '@keyframes cf-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}' +
+    '@keyframes cf-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}' +
+    ':root{--ink:' + ink + ';--pale:' + pale + ';--ease-out:cubic-bezier(0.16,1,0.3,1);--ease-spring:cubic-bezier(0.32,0.72,0,1)}' +
+    '*{box-sizing:border-box}html{overflow-x:clip;scroll-behavior:smooth}body{margin:0;min-height:100svh;overflow-x:clip;background:#f9f9f7;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}' +
+    '.hero>*{animation:cf-rise 680ms var(--ease-out) both}.hero>:nth-child(2){animation-delay:110ms}' +
+    '.services li{animation:cf-rise 620ms var(--ease-out) both}.services li:nth-child(2){animation-delay:80ms}.services li:nth-child(3){animation-delay:160ms}' +
     ':focus-visible{outline:2px solid var(--ink);outline-offset:2px;border-radius:4px}' +
     '.notice{position:sticky;top:0;z-index:10;display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 16px;background:rgba(20,24,22,0.86);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);color:#fff;font-size:13px;font-weight:500}' +
     '.notice a{color:#fff;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}' +
